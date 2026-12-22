@@ -1,0 +1,16 @@
+# André Rugere — Senior Data Engineer
+
+> English-language portfolio of André Rugere. I’ve spent 8+ years working with data, from BI dashboards to cloud platform architecture. Today I lead the design of OpenVPN’s next data platform.
+
+The Markdown and JSON files cover the same roles, projects and technologies. Each project belongs to its employer. Dates in JSON use YYYY-MM. A null end date indicates a current role.
+
+## Profile
+
+- [Markdown profile](https://andrerugere.github.io/profile.md): Complete readable text, including project descriptions and skills.
+- [JSON profile](https://andrerugere.github.io/profile.json): Structured employers, roles, dates, projects and technology stacks.
+
+## Optional
+
+- [Portfolio](https://andrerugere.github.io/): Interactive work history and contact details.
+- [Agent view](https://andrerugere.github.io/agent/): Preview, copy or download either format.
+- [Résumé](https://andrerugere.github.io/resume.pdf): English PDF with education and certifications.
