@@ -4,7 +4,7 @@ const profile = {
   "role": "Senior Data Engineer",
   "location": "São José, Santa Catarina, Brazil",
   "utcOffset": "-03:00",
-  "summary": "I’ve spent 8+ years working with data, from BI dashboards to cloud platform architecture. Today I lead the design of OpenVPN’s next data platform.",
+  "summary": "8+ years of experience designing cloud data platforms and building data products. Strong background in cloud infrastructure, data modeling, workflow orchestration, data quality, and governance.",
   "contact": {
     "email": "andrerugere@gmail.com",
     "linkedin": "https://linkedin.com/in/andrerugere"
@@ -16,48 +16,76 @@ const profile = {
       "role": "Senior Data Engineer",
       "start": "2022-10",
       "end": null,
-      "brief": "I lead the design of the new data platform.",
-      "summary": "I plan for growth in data volume and tune query performance. I manage ingestion, transformation and data governance, and automate infrastructure across development, staging and production. I also mentor new engineers and support BI and analytics teams.",
+      "brief": "Leading the modernization of OpenVPN’s data platform and building data products to support business operations and decision-making.",
+      "summary": "Designing and operating the data platform, from ingestion and warehouse modeling to query tuning and data governance. Automating infrastructure with Terraform and Ansible, maintaining the OpenMetadata catalog, and mentoring engineers.\n\nPartnering with Customer Success, Marketing, Product, and BI to turn warehouse data into account alerts, campaign feedback, and product adoption metrics.",
       "projects": [
         {
           "id": "data-platform",
-          "title": "Data platform architecture",
+          "title": "Faster daily runs with Airflow and dbt",
           "paragraphs": [
-            "The sources range from relational and NoSQL databases to REST APIs, cloud files and Google Analytics. I build and maintain the pipelines that bring these sources into the platform.",
-            "I orchestrate workflows with Apache Airflow on Cloud Composer, transform the data with dbt and use OpenMetadata to catalog datasets and support governance."
+            "The main daily workflow took 9 hours and 38 minutes to refresh OpenVPN’s reporting data. The goal was to shorten the full run, from ingestion to the last warehouse transformation.",
+            "The work combined refactoring legacy pipelines with tuning queries over large datasets. Apache Airflow on Cloud Composer coordinates ingestion from databases, REST APIs, and cloud files. dbt transforms those inputs into warehouse models for reporting."
           ],
+          "outcome": "Runtime dropped to about 2 hours, roughly 79% less time per run. The measurement predates the December 18 stability change.",
           "stack": [
+            "Apache Airflow",
             "Cloud Composer",
-            "Airflow",
-            "dbt",
-            "OpenMetadata"
+            "dbt"
           ]
         },
         {
           "id": "pipeline-reliability",
-          "title": "Pipeline reliability and query costs",
+          "title": "Incident tracking with First Responder AI",
           "paragraphs": [
-            "I refactored legacy pipelines, improved monitoring and automated alerts. These changes reduced production failures.",
-            "I also tune queries over large datasets in BigQuery and PostgreSQL to reduce execution time and cloud processing costs."
+            "Monitoring surfaced production issues through alerts. Engineers also needed a ticket for each incident so they could track the investigation and record how the issue was resolved.",
+            "The First Responder AI agent connects alerting to incident tracking. When an alert requires follow-up, the agent opens a ticket for engineering review, removing the manual step between detection and investigation."
           ],
+          "outcome": "The agent opened 44 incident tickets during the reporting period that began on October 23.",
           "stack": [
-            "BigQuery",
-            "PostgreSQL",
-            "SQL"
+            "First Responder AI agent",
+            "Automated alerting"
           ]
         },
         {
           "id": "infrastructure",
-          "title": "Infrastructure as code and continuous delivery",
+          "title": "Migrating production from SVN to Git",
           "paragraphs": [
-            "I manage infrastructure across development, staging and production with Terraform and Ansible.",
-            "I implemented Git workflows in Bitbucket and CI/CD pipelines to automate testing and deployment of changes to the data infrastructure."
+            "The move from Subversion to Git had two constraints. Engineers needed to trace production changes back to earlier commits, and hosts that depended on SVN needed to switch to Git.",
+            "The repository migration preserved the revision history in Git. The production rollout switched hosts to the new workflow. Bitbucket and CI/CD pipelines support automated testing and deployment of infrastructure changes."
           ],
+          "outcome": "The migration preserved 5,619 commits and moved 21 production hosts to Git.",
           "stack": [
-            "Terraform",
-            "Ansible",
+            "Subversion",
+            "Git",
             "Bitbucket",
             "CI/CD"
+          ]
+        },
+        {
+          "id": "customer-health",
+          "title": "Customer health and churn in Salesforce",
+          "paragraphs": [
+            "Customer Success needed a way to decide which accounts to review first. Health and churn signals were most useful alongside the account records the team already used in Salesforce.",
+            "A reverse ETL workflow sends the results of the analysis back to Salesforce. Each account gets a priority for follow-up and an alert, so the team can move from a churn signal to the relevant customer record in the same tool."
+          ],
+          "outcome": "The first load assigned a priority and an alert to 3,407 accounts in Salesforce.",
+          "stack": [
+            "Salesforce",
+            "Reverse ETL"
+          ]
+        },
+        {
+          "id": "conversion-feedback",
+          "title": "Conversion feedback for ad campaigns",
+          "paragraphs": [
+            "Marketing needed to feed conversions recorded in business systems back to the ad platforms that ran the campaigns. A successful export alone could not tell the team how many events each platform received.",
+            "The reverse ETL workflow sends conversion events to Google Ads and Microsoft Advertising. The two platforms report different statuses, so the results track Google confirmations and Microsoft acceptances separately."
+          ],
+          "outcome": "In September, Google confirmed 1,221 conversions and Microsoft accepted 436.",
+          "stack": [
+            "Google Ads",
+            "Microsoft Advertising",
+            "Reverse ETL"
           ]
         }
       ]
@@ -249,7 +277,9 @@ function asMarkdown(data) {
   for (const job of data.experience) {
     lines.push('', '### '+job.company+' — '+job.role, '', period(job), '', job.brief, '', job.summary);
     for (const p of job.projects) {
-      lines.push('', '#### '+p.title, '', p.paragraphs.join('\n\n'), '', 'Technologies: '+p.stack.join(', '));
+      lines.push('', '#### '+p.title, '', p.paragraphs.join('\n\n'), '');
+      if(p.outcome)lines.push('**Outcome**', '', p.outcome, '');
+      lines.push('Technologies: '+p.stack.join(', '));
     }
   }
   lines.push('', '## Technical skills', '');
@@ -260,20 +290,59 @@ const files={'md':asMarkdown(profile),'json':JSON.stringify(profile,null,2)+'\n'
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const html=escapeText;
 const icon=name=>'<svg class="icon-'+name+'" aria-hidden="true"><use href="#'+name+'"/></svg>';
+// The diagrams summarize the narrative. The same facts are readable in the text exports.
+const workflows = {
+  'pipeline-reliability': [
+    ['alert', 'Monitoring alert'], ['bot', 'First Responder'], ['ticket', 'Incident ticket']
+  ],
+  infrastructure: [
+    ['archive', 'SVN history'], ['branch', 'Git in Bitbucket'], ['host', 'Production hosts']
+  ],
+  'customer-health': [
+    ['pulse', 'Account health'], ['priority', 'Churn risk priority'], ['bell', 'Salesforce alert']
+  ],
+  'conversion-feedback': [
+    ['event', 'Conversion events'], ['send', 'Reverse ETL'], ['ads', 'Google Ads', 'Microsoft Ads']
+  ]
+};
+function diagram(id){
+  if(id==='data-platform'){
+    const times=[['Original',578,'9h 38m'],['Optimized',120,'≈ 2h']];
+    return `<figure class="runtime"><figcaption>Daily runtime</figcaption>
+      ${times.map(([label,minutes,value])=>`<div>${label}<b>${value}</b></div>
+        <span aria-hidden="true" style="width:${100*minutes/times[0][1]}%"></span>`).join('')}
+    </figure>`;
+  }
+  const stages=workflows[id];
+  if(!stages)return '';
+  return `<figure class="flow"><figcaption>${id==='infrastructure'?'Migration path':'Workflow'}</figcaption>
+    <ol role="list">${stages.map(([symbol,...labels])=>`<li>${icon(symbol)}
+      ${labels.length===1?html(labels[0]):`<span class="destinations">${labels.map(label=>'<span>'+html(label)+'</span>').join('')}</span>`}
+    </li>`).join('')}</ol>
+  </figure>`;
+}
+// Optional short copy for collapsed entries in narrow columns.
+const compactBrief = {
+  openvpn: 'Leading the modernization of OpenVPN’s data platform.'
+};
 function jobMarkup(job){
+  const short = compactBrief[job.id];
+  const brief = short
+    ? '<span class="brief-full">'+html(job.brief)+'</span><span class="brief-short">'+html(short)+'</span>'
+    : html(job.brief);
   const n=job.projects.length;
   const count=n+' '+(n===1?'project':'projects');
   return `<details class="job" id="${html(job.id)}">
     <summary>
       <span class="folder">${icon('folder')}${icon('open-folder')}</span>
       <span class="company"><strong>${html(job.company)}</strong><span class="role-name">${html(job.role)}</span></span>
-      <span class="brief">${html(job.brief)}</span>
+      <span class="brief">${brief}</span>
       <span class="dates">${period(job)}</span>
       <span class="toggle"><span>${count}</span>${icon('plus')}${icon('minus')}</span>
     </summary>
     <div class="description">
       <div class="record">
-        <section><h3>My role</h3><p>${html(job.summary)}</p></section>
+        <section><h3>${job.id==='openvpn'?'Responsibilities':'My role'}</h3>${job.summary.split('\n\n').map(par=>'<p>'+html(par)+'</p>').join('')}</section>
         <section class="directory">
           <h3>Projects</h3>
           <ul>${job.projects.map(p=>`<li><button type="button" class="file" aria-expanded="false" aria-controls="${html(p.id)}">${icon('file')}<span>${html(p.title)}</span>${icon('plus')}${icon('minus')}</button></li>`).join('')}</ul>
@@ -284,8 +353,9 @@ function jobMarkup(job){
           <button type="button" class="close" aria-label="Close project">${icon('close')}</button>
         </div>
         <div class="sheet">
-          <div>${p.paragraphs.map(par=>'<p>'+html(par)+'</p>').join('')}</div>
-          <aside><h5>Technologies</h5><p>${p.stack.map(escapeText).join(' · ')}</p>
+          <div>${p.paragraphs.map(par=>'<p>'+html(par)+'</p>').join('')}
+            ${p.outcome?'<h5 class="outcome">Outcome</h5><p>'+html(p.outcome)+'</p>':''}</div>
+          <aside>${diagram(p.id)}<h5>Technologies</h5><p>${p.stack.map(escapeText).join(' · ')}</p>
           <button type="button" class="copy">${icon('chain')}<span aria-live="polite">Copy project link</span></button></aside>
         </div>
       </article>`).join('')}

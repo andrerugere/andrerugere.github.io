@@ -43,6 +43,11 @@ for(const job of profile.experience){
     assert.equal(article.headline,project.title);
     assert.equal(article.about.name,job.company);
     assert.deepEqual(article.keywords,project.stack);
+    if(project.outcome){
+      assert.equal(article.description,project.outcome);
+      assert(md.includes(project.outcome) && agent.includes(project.outcome));
+      assert(site.includes('<p>'+project.outcome+'</p>'));
+    }
   }
 }
 const urls=[...read('llms.txt').matchAll(/\]\((https:[^)]+)\)/g)].map(m=>m[1]);

@@ -33,7 +33,7 @@ const page={
   hasPart:profile.experience.flatMap(job=>job.projects.map(p=>({
     '@type':'Article','@id':url('#'+p.id),url:url('#'+p.id),headline:p.title,
     inLanguage:'en',author:{'@id':person['@id']},about:{'@type':'Organization',name:job.company},
-    keywords:p.stack
+    ...(p.outcome?{description:p.outcome}:{}),keywords:p.stack
   })))
 };
 const agentPage={

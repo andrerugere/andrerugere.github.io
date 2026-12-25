@@ -92,6 +92,12 @@ summary::-webkit-details-marker{display:none}
 .company strong{color:var(--ink);font-size:21px;font-weight:700;letter-spacing:-.04em;line-height:1.45}
 .role-name{font-size:14px;color:var(--accent);line-height:1.65;font-weight:550}
 .brief{grid-area:brief;font-size:15px;line-height:1.62;max-width:69ch;padding-right:14px;text-wrap:pretty}
+.brief{container-type:inline-size}
+.brief-short{display:none}
+@container (width < 66ch){
+ .job:not([open]) .brief-full{display:none}
+ .job:not([open]) .brief-short{display:inline}
+}
 .dates,.toggle{justify-self:end;font-size:13px;line-height:1.6}
 .dates{grid-area:dates;color:var(--muted);margin-top:5px}
 .toggle{grid-area:toggle;display:flex;align-items:center;gap:13px;align-self:center;color:var(--accent);font-weight:550}
@@ -122,8 +128,25 @@ summary:hover .toggle span{text-decoration:underline;text-underline-offset:4px}
 .close{margin-left:auto;justify-content:center;width:44px;height:44px;flex:none}
 .close:hover{color:var(--ink)}
 .sheet{display:grid;grid-template-columns:2.3fr 1fr;gap:5%;padding-block:24px}
-.sheet p+p{margin-top:12px}
+.sheet p+p,.record p+p{margin-top:12px}
+.sheet .outcome{margin-top:19px}
+.sheet figure{margin:0 0 23px;color:var(--text);break-inside:avoid}
+.sheet figcaption{color:var(--ink);font-weight:700;margin-bottom:14px;font-size:15px}
+.flow ol{list-style:none;margin:0;padding:0}
+.flow li{position:relative;display:flex;align-items:center;gap:12px;line-height:1.45}
+.flow svg{width:22px;height:22px;color:var(--accent);stroke-width:1.7}
+.flow li+li{margin-top:25px}
+.flow li+li:before,.flow li+li:after{content:"";position:absolute;left:10px;bottom:calc(100% + 5px);height:15px;border-left:1px solid var(--accent)}
+.flow li+li:after{height:6px;width:6px;left:7px;border-bottom:1px solid var(--accent);transform:rotate(-45deg)}
+.destinations{display:grid;gap:7px;padding-left:14px;position:relative}
+.destinations:before{content:"";position:absolute;top:10px;bottom:10px;left:0;border-left:1px solid var(--accent)}
+.destinations span:before{content:"";position:absolute;left:0;margin-top:10px;width:9px;border-top:1px solid var(--accent)}
+.runtime div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.runtime b{color:var(--ink);font-weight:600}
+.runtime span{display:block;background:var(--accent);height:10px;margin-top:4px}
+.runtime span:first-of-type{background:var(--muted);margin-bottom:16px}
 .sheet aside{color:var(--muted);font-size:14px}
+#openvpn .sheet aside p,#openvpn .file span,#openvpn h4{text-wrap:balance}
 .copy{margin-top:12px}
 .copy svg{width:16px}
 .offline .copy{display:none}

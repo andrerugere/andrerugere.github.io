@@ -1,6 +1,6 @@
 # André Rugere — Senior Data Engineer
 
-> English-language portfolio of André Rugere. I’ve spent 8+ years working with data, from BI dashboards to cloud platform architecture. Today I lead the design of OpenVPN’s next data platform.
+> English-language portfolio of André Rugere. 8+ years of experience designing cloud data platforms and building data products. Strong background in cloud infrastructure, data modeling, workflow orchestration, data quality, and governance.
 
 The Markdown and JSON files cover the same roles, projects and technologies. Each project belongs to its employer. Dates in JSON use YYYY-MM. A null end date indicates a current role.
 

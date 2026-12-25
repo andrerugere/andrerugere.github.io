@@ -2,7 +2,7 @@
 
 Senior Data Engineer · São José, Santa Catarina, Brazil (UTC-03:00)
 
-I’ve spent 8+ years working with data, from BI dashboards to cloud platform architecture. Today I lead the design of OpenVPN’s next data platform.
+8+ years of experience designing cloud data platforms and building data products. Strong background in cloud infrastructure, data modeling, workflow orchestration, data quality, and governance.
 
 Email: andrerugere@gmail.com
 LinkedIn: https://linkedin.com/in/andrerugere
@@ -13,33 +13,71 @@ LinkedIn: https://linkedin.com/in/andrerugere
 
 Oct 2022 — present
 
-I lead the design of the new data platform.
+Leading the modernization of OpenVPN’s data platform and building data products to support business operations and decision-making.
 
-I plan for growth in data volume and tune query performance. I manage ingestion, transformation and data governance, and automate infrastructure across development, staging and production. I also mentor new engineers and support BI and analytics teams.
+Designing and operating the data platform, from ingestion and warehouse modeling to query tuning and data governance. Automating infrastructure with Terraform and Ansible, maintaining the OpenMetadata catalog, and mentoring engineers.
 
-#### Data platform architecture
+Partnering with Customer Success, Marketing, Product, and BI to turn warehouse data into account alerts, campaign feedback, and product adoption metrics.
 
-The sources range from relational and NoSQL databases to REST APIs, cloud files and Google Analytics. I build and maintain the pipelines that bring these sources into the platform.
+#### Faster daily runs with Airflow and dbt
 
-I orchestrate workflows with Apache Airflow on Cloud Composer, transform the data with dbt and use OpenMetadata to catalog datasets and support governance.
+The main daily workflow took 9 hours and 38 minutes to refresh OpenVPN’s reporting data. The goal was to shorten the full run, from ingestion to the last warehouse transformation.
 
-Technologies: Cloud Composer, Airflow, dbt, OpenMetadata
+The work combined refactoring legacy pipelines with tuning queries over large datasets. Apache Airflow on Cloud Composer coordinates ingestion from databases, REST APIs, and cloud files. dbt transforms those inputs into warehouse models for reporting.
 
-#### Pipeline reliability and query costs
+**Outcome**
 
-I refactored legacy pipelines, improved monitoring and automated alerts. These changes reduced production failures.
+Runtime dropped to about 2 hours, roughly 79% less time per run. The measurement predates the December 18 stability change.
 
-I also tune queries over large datasets in BigQuery and PostgreSQL to reduce execution time and cloud processing costs.
+Technologies: Apache Airflow, Cloud Composer, dbt
 
-Technologies: BigQuery, PostgreSQL, SQL
+#### Incident tracking with First Responder AI
 
-#### Infrastructure as code and continuous delivery
+Monitoring surfaced production issues through alerts. Engineers also needed a ticket for each incident so they could track the investigation and record how the issue was resolved.
 
-I manage infrastructure across development, staging and production with Terraform and Ansible.
+The First Responder AI agent connects alerting to incident tracking. When an alert requires follow-up, the agent opens a ticket for engineering review, removing the manual step between detection and investigation.
 
-I implemented Git workflows in Bitbucket and CI/CD pipelines to automate testing and deployment of changes to the data infrastructure.
+**Outcome**
 
-Technologies: Terraform, Ansible, Bitbucket, CI/CD
+The agent opened 44 incident tickets during the reporting period that began on October 23.
+
+Technologies: First Responder AI agent, Automated alerting
+
+#### Migrating production from SVN to Git
+
+The move from Subversion to Git had two constraints. Engineers needed to trace production changes back to earlier commits, and hosts that depended on SVN needed to switch to Git.
+
+The repository migration preserved the revision history in Git. The production rollout switched hosts to the new workflow. Bitbucket and CI/CD pipelines support automated testing and deployment of infrastructure changes.
+
+**Outcome**
+
+The migration preserved 5,619 commits and moved 21 production hosts to Git.
+
+Technologies: Subversion, Git, Bitbucket, CI/CD
+
+#### Customer health and churn in Salesforce
+
+Customer Success needed a way to decide which accounts to review first. Health and churn signals were most useful alongside the account records the team already used in Salesforce.
+
+A reverse ETL workflow sends the results of the analysis back to Salesforce. Each account gets a priority for follow-up and an alert, so the team can move from a churn signal to the relevant customer record in the same tool.
+
+**Outcome**
+
+The first load assigned a priority and an alert to 3,407 accounts in Salesforce.
+
+Technologies: Salesforce, Reverse ETL
+
+#### Conversion feedback for ad campaigns
+
+Marketing needed to feed conversions recorded in business systems back to the ad platforms that ran the campaigns. A successful export alone could not tell the team how many events each platform received.
+
+The reverse ETL workflow sends conversion events to Google Ads and Microsoft Advertising. The two platforms report different statuses, so the results track Google confirmations and Microsoft acceptances separately.
+
+**Outcome**
+
+In September, Google confirmed 1,221 conversions and Microsoft accepted 436.
+
+Technologies: Google Ads, Microsoft Advertising, Reverse ETL
 
 ### QuintoAndar — Data Engineer
 
