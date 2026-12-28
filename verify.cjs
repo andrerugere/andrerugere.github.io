@@ -43,6 +43,14 @@ for(const job of profile.experience){
     assert.equal(article.headline,project.title);
     assert.equal(article.about.name,job.company);
     assert.deepEqual(article.keywords,project.stack);
+    if(project.links){
+      assert.deepEqual(article.citation,project.links.map(link=>link.url));
+      for(const {label,url} of project.links){
+        assert.equal(new URL(url).protocol,'https:');
+        assert(site.includes('href="'+url+'"'));
+        assert(md.includes('['+label+']('+url+')') && agent.includes(url));
+      }
+    }
     if(project.outcome){
       assert.equal(article.description,project.outcome);
       assert(md.includes(project.outcome) && agent.includes(project.outcome));

@@ -15,45 +15,65 @@ Oct 2022 — present
 
 Leading the modernization of OpenVPN’s data platform and building data products to support business operations and decision-making.
 
-Designing and operating the data platform, from ingestion and warehouse modeling to query tuning and data governance. Automating infrastructure with Terraform and Ansible, maintaining the OpenMetadata catalog, and mentoring engineers.
+Designing and operating OpenVPN’s data platform, from ingestion to query tuning. Orchestrating workflows with Cloud Composer (managed Apache Airflow), managing Cloud Run and Kafka jobs, and modeling warehouse data with dbt. Automating infrastructure with Terraform and Ansible, maintaining the OpenMetadata catalog for data governance, and mentoring engineers.
 
-Partnering with Customer Success, Marketing, Product, and BI to turn warehouse data into account alerts, campaign feedback, and product adoption metrics.
+#### First Responder Agent
 
-#### Faster daily runs with Airflow and dbt
+Designed and built an AI on-call agent that investigates data pipeline failures as soon as an alert reaches Slack. With read-only access, First Responder checks the failed job’s state, reviews logs and source code, and compares the failure with past incidents.
 
-The main daily workflow took 9 hours and 38 minutes to refresh OpenVPN’s reporting data. The goal was to shorten the full run, from ingestion to the last warehouse transformation.
+Within minutes, the on-call engineer gets a likely root cause and a recovery plan in the original Slack thread. The agent also opens a ticket to document the incident.
 
-The work combined refactoring legacy pipelines with tuning queries over large datasets. Apache Airflow on Cloud Composer coordinates ingestion from databases, REST APIs, and cloud files. dbt transforms those inputs into warehouse models for reporting.
-
-**Outcome**
-
-Runtime dropped to about 2 hours, roughly 79% less time per run. The measurement predates the December 18 stability change.
-
-Technologies: Apache Airflow, Cloud Composer, dbt
-
-#### Incident tracking with First Responder AI
-
-Monitoring surfaced production issues through alerts. Engineers also needed a ticket for each incident so they could track the investigation and record how the issue was resolved.
-
-The First Responder AI agent connects alerting to incident tracking. When an alert requires follow-up, the agent opens a ticket for engineering review, removing the manual step between detection and investigation.
+The agent takes no recovery action until an engineer clicks “Approve”. It then executes the approved plan using only predefined actions, such as rerunning a failed job or submitting a code change for review.
 
 **Outcome**
 
-The agent opened 44 incident tickets during the reporting period that began on October 23.
+Substantially reduced both time to first response and time to resolution for data pipeline incidents.
 
-Technologies: First Responder AI agent, Automated alerting
+Technologies: Python, Vertex AI, Google ADK, Firebase, Cloud Run
 
-#### Migrating production from SVN to Git
+#### HubSpot Reverse ETL
 
-The move from Subversion to Git had two constraints. Engineers needed to trace production changes back to earlier commits, and hosts that depended on SVN needed to switch to Git.
+Built a reverse ETL pipeline to sync product sign-ups from BigQuery to HubSpot.
 
-The repository migration preserved the revision history in Git. The production rollout switched hosts to the new workflow. Bitbucket and CI/CD pipelines support automated testing and deployment of infrastructure changes.
+Automated a daily feed of new sign-ups from India to a reseller in 2026. Built a lead scoring strategy to provide the partner with qualified leads. Business sign-ups accounted for 98% of the leads that became paying customers.
+
+The pipeline contributed directly to OpenVPN’s recurring revenue by helping the reseller convert product sign-ups into paid subscriptions.
 
 **Outcome**
 
-The migration preserved 5,619 commits and moved 21 production hosts to Git.
+83% of customers acquired through the partner feed were still paying at the end of the reporting period. Despite cancellations, monthly recurring revenue from this group grew 20% to about $4,700 ($56,600 annualized).
 
-Technologies: Subversion, Git, Bitbucket, CI/CD
+Technologies: Go, Airflow, Cloud Run, BigQuery, HubSpot
+
+#### Customer Value Prediction
+
+Worked with Google to build machine learning models that estimate future customer spending and predict which free users are likely to upgrade to a paid plan.
+
+Combined browsing and purchase history from Google Analytics in BigQuery. Trained a model in Vertex AI to rank visitors by expected spend, then checked those rankings against actual purchases.
+
+Built a separate model in BigQuery ML to predict upgrades based on how often and how recently free users engaged with the product.
+
+**Outcome**
+
+Purchase data confirmed that the model identified high-value visitors. The predictions could help Sales prioritize prospects, Customer Success decide when to reach out to free users, and Finance forecast revenue from potential upgrades.
+
+Technologies: Python, Machine Learning, BigQuery, Vertex AI, Google Analytics
+
+#### Data Platform Modernization
+
+Designed and built a serverless data platform on Google Cloud, migrating all legacy Perl pipelines from always-on VMs to ephemeral, containerized Go jobs on Cloud Run.
+
+The architecture separates data ingestion and transformation into independent layers orchestrated by Apache Airflow. Go pipelines ingest data from multiple sources into BigQuery, preserving the original data structure. dbt handles data cleansing, deduplication and business logic, transforming raw data into analytics-ready datasets.
+
+Developed a reusable Go framework that standardizes configuration, secrets management, retries, data loading and observability across pipelines. The framework simplifies onboarding new data sources through configuration-driven workflows, with built-in support for idempotent loads and automated data quality checks.
+
+Provisioned isolated development and production environments using Terraform. Implemented a shared CI/CD pipeline in Bitbucket with automated testing, container builds and approval-based promotion to production. Workload Identity Federation enables keyless authentication across deployments.
+
+**Outcome**
+
+The migration is projected to reduce the number of production servers by about 60% and save roughly 150 engineering hours per year. Estimated annual savings from replacing VMs range from $1,000 to $5,000, depending on Cloud Run usage. Retiring the legacy PostgreSQL instance could save an additional $34,000 to $45,000 per year before accounting for added BigQuery costs.
+
+Technologies: Go, Cloud Run, Apache Airflow, BigQuery, dbt, Terraform, CI/CD
 
 #### Customer health and churn in Salesforce
 
@@ -66,18 +86,6 @@ A reverse ETL workflow sends the results of the analysis back to Salesforce. Eac
 The first load assigned a priority and an alert to 3,407 accounts in Salesforce.
 
 Technologies: Salesforce, Reverse ETL
-
-#### Conversion feedback for ad campaigns
-
-Marketing needed to feed conversions recorded in business systems back to the ad platforms that ran the campaigns. A successful export alone could not tell the team how many events each platform received.
-
-The reverse ETL workflow sends conversion events to Google Ads and Microsoft Advertising. The two platforms report different statuses, so the results track Google confirmations and Microsoft acceptances separately.
-
-**Outcome**
-
-In September, Google confirmed 1,221 conversions and Microsoft accepted 436.
-
-Technologies: Google Ads, Microsoft Advertising, Reverse ETL
 
 ### QuintoAndar — Data Engineer
 
@@ -109,13 +117,20 @@ I built BI products from data ingestion to dashboards.
 
 I built and maintained ETL workflows in Python and SQL, using Airflow on AWS for orchestration. I modeled the PostgreSQL data warehouse and connected it to Power BI to deliver interactive dashboards and automated reports to customers.
 
-#### Data warehouse and automated reporting
+#### Covidômetro de Florianópolis
 
-I implemented ETL jobs in Python and SQL and orchestrated them using Airflow on AWS. I built the warehouse’s dimensional model in PostgreSQL.
+Built the ETL pipeline for Covidômetro, the public COVID-19 dashboard for Florianópolis, Brazil. The city’s health department supplied the data, which its epidemiological surveillance team verified.
 
-I connected Power BI to the warehouse and created interactive dashboards and automated reports for customers.
+Used Apache Airflow to schedule and run data loads. Modeled the data in a cloud-hosted PostgreSQL warehouse and connected it to Power BI so residents could track case trends over time and explore an interactive map by neighborhood.
 
-Technologies: AWS, Airflow, Python, PostgreSQL, Power BI
+**Outcome**
+
+Covidômetro served as an official source of COVID-19 data for Florianópolis. City health officials used its figures to brief the Municipal Health Council on the spread of the virus.
+
+Technologies: Apache Airflow, PostgreSQL, Power BI
+
+- [LinkedIn post](https://www.linkedin.com/posts/andrerugere_florian%C3%B3polis-agora-conta-com-um-dashboard-share-6670800030317740032-6vIn/)
+- [Municipal Health Council](https://cms.pmf.sc.gov.br/?p=covid)
 
 ### Universidad de Deusto — Research Intern
 

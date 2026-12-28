@@ -35,7 +35,7 @@ $('.role').textContent=profile.role;
 const emailLink=$('#contact a[href^="mailto:"]');
 emailLink.href='mailto:'+profile.contact.email;
 emailLink.firstChild.textContent=profile.contact.email+' ';
-for (const link of document.querySelectorAll('a[href*="linkedin.com/"]'))link.href=profile.contact.linkedin;
+for (const link of document.querySelectorAll('a[href*="linkedin.com/in/"]'))link.href=profile.contact.linkedin;
 
 document.querySelectorAll('.job').forEach(job=>job.addEventListener('toggle',expandLabel));
 expandLabel();

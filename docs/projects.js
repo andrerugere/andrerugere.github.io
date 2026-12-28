@@ -17,47 +17,76 @@ const profile = {
       "start": "2022-10",
       "end": null,
       "brief": "Leading the modernization of OpenVPN’s data platform and building data products to support business operations and decision-making.",
-      "summary": "Designing and operating the data platform, from ingestion and warehouse modeling to query tuning and data governance. Automating infrastructure with Terraform and Ansible, maintaining the OpenMetadata catalog, and mentoring engineers.\n\nPartnering with Customer Success, Marketing, Product, and BI to turn warehouse data into account alerts, campaign feedback, and product adoption metrics.",
+      "summary": "Designing and operating OpenVPN’s data platform, from ingestion to query tuning. Orchestrating workflows with Cloud Composer (managed Apache Airflow), managing Cloud Run and Kafka jobs, and modeling warehouse data with dbt. Automating infrastructure with Terraform and Ansible, maintaining the OpenMetadata catalog for data governance, and mentoring engineers.",
       "projects": [
         {
-          "id": "data-platform",
-          "title": "Faster daily runs with Airflow and dbt",
-          "paragraphs": [
-            "The main daily workflow took 9 hours and 38 minutes to refresh OpenVPN’s reporting data. The goal was to shorten the full run, from ingestion to the last warehouse transformation.",
-            "The work combined refactoring legacy pipelines with tuning queries over large datasets. Apache Airflow on Cloud Composer coordinates ingestion from databases, REST APIs, and cloud files. dbt transforms those inputs into warehouse models for reporting."
-          ],
-          "outcome": "Runtime dropped to about 2 hours, roughly 79% less time per run. The measurement predates the December 18 stability change.",
-          "stack": [
-            "Apache Airflow",
-            "Cloud Composer",
-            "dbt"
-          ]
-        },
-        {
           "id": "pipeline-reliability",
-          "title": "Incident tracking with First Responder AI",
+          "title": "First Responder Agent",
           "paragraphs": [
-            "Monitoring surfaced production issues through alerts. Engineers also needed a ticket for each incident so they could track the investigation and record how the issue was resolved.",
-            "The First Responder AI agent connects alerting to incident tracking. When an alert requires follow-up, the agent opens a ticket for engineering review, removing the manual step between detection and investigation."
+            "Designed and built an AI on-call agent that investigates data pipeline failures as soon as an alert reaches Slack. With read-only access, First Responder checks the failed job’s state, reviews logs and source code, and compares the failure with past incidents.",
+            "Within minutes, the on-call engineer gets a likely root cause and a recovery plan in the original Slack thread. The agent also opens a ticket to document the incident.",
+            "The agent takes no recovery action until an engineer clicks “Approve”. It then executes the approved plan using only predefined actions, such as rerunning a failed job or submitting a code change for review."
           ],
-          "outcome": "The agent opened 44 incident tickets during the reporting period that began on October 23.",
+          "outcome": "Substantially reduced both time to first response and time to resolution for data pipeline incidents.",
           "stack": [
-            "First Responder AI agent",
-            "Automated alerting"
+            "Python",
+            "Vertex AI",
+            "Google ADK",
+            "Firebase",
+            "Cloud Run"
           ]
         },
         {
-          "id": "infrastructure",
-          "title": "Migrating production from SVN to Git",
+          "id": "hubspot-reverse-etl",
+          "title": "HubSpot Reverse ETL",
           "paragraphs": [
-            "The move from Subversion to Git had two constraints. Engineers needed to trace production changes back to earlier commits, and hosts that depended on SVN needed to switch to Git.",
-            "The repository migration preserved the revision history in Git. The production rollout switched hosts to the new workflow. Bitbucket and CI/CD pipelines support automated testing and deployment of infrastructure changes."
+            "Built a reverse ETL pipeline to sync product sign-ups from BigQuery to HubSpot.",
+            "Automated a daily feed of new sign-ups from India to a reseller in 2026. Built a lead scoring strategy to provide the partner with qualified leads. Business sign-ups accounted for 98% of the leads that became paying customers.",
+            "The pipeline contributed directly to OpenVPN’s recurring revenue by helping the reseller convert product sign-ups into paid subscriptions."
           ],
-          "outcome": "The migration preserved 5,619 commits and moved 21 production hosts to Git.",
+          "outcome": "83% of customers acquired through the partner feed were still paying at the end of the reporting period. Despite cancellations, monthly recurring revenue from this group grew 20% to about $4,700 ($56,600 annualized).",
           "stack": [
-            "Subversion",
-            "Git",
-            "Bitbucket",
+            "Go",
+            "Airflow",
+            "Cloud Run",
+            "BigQuery",
+            "HubSpot"
+          ]
+        },
+        {
+          "id": "customer-value-prediction",
+          "title": "Customer Value Prediction",
+          "paragraphs": [
+            "Worked with Google to build machine learning models that estimate future customer spending and predict which free users are likely to upgrade to a paid plan.",
+            "Combined browsing and purchase history from Google Analytics in BigQuery. Trained a model in Vertex AI to rank visitors by expected spend, then checked those rankings against actual purchases.",
+            "Built a separate model in BigQuery ML to predict upgrades based on how often and how recently free users engaged with the product."
+          ],
+          "outcome": "Purchase data confirmed that the model identified high-value visitors. The predictions could help Sales prioritize prospects, Customer Success decide when to reach out to free users, and Finance forecast revenue from potential upgrades.",
+          "stack": [
+            "Python",
+            "Machine Learning",
+            "BigQuery",
+            "Vertex AI",
+            "Google Analytics"
+          ]
+        },
+        {
+          "id": "data-platform-modernization",
+          "title": "Data Platform Modernization",
+          "paragraphs": [
+            "Designed and built a serverless data platform on Google Cloud, migrating all legacy Perl pipelines from always-on VMs to ephemeral, containerized Go jobs on Cloud Run.",
+            "The architecture separates data ingestion and transformation into independent layers orchestrated by Apache Airflow. Go pipelines ingest data from multiple sources into BigQuery, preserving the original data structure. dbt handles data cleansing, deduplication and business logic, transforming raw data into analytics-ready datasets.",
+            "Developed a reusable Go framework that standardizes configuration, secrets management, retries, data loading and observability across pipelines. The framework simplifies onboarding new data sources through configuration-driven workflows, with built-in support for idempotent loads and automated data quality checks.",
+            "Provisioned isolated development and production environments using Terraform. Implemented a shared CI/CD pipeline in Bitbucket with automated testing, container builds and approval-based promotion to production. Workload Identity Federation enables keyless authentication across deployments."
+          ],
+          "outcome": "The migration is projected to reduce the number of production servers by about 60% and save roughly 150 engineering hours per year. Estimated annual savings from replacing VMs range from $1,000 to $5,000, depending on Cloud Run usage. Retiring the legacy PostgreSQL instance could save an additional $34,000 to $45,000 per year before accounting for added BigQuery costs.",
+          "stack": [
+            "Go",
+            "Cloud Run",
+            "Apache Airflow",
+            "BigQuery",
+            "dbt",
+            "Terraform",
             "CI/CD"
           ]
         },
@@ -71,20 +100,6 @@ const profile = {
           "outcome": "The first load assigned a priority and an alert to 3,407 accounts in Salesforce.",
           "stack": [
             "Salesforce",
-            "Reverse ETL"
-          ]
-        },
-        {
-          "id": "conversion-feedback",
-          "title": "Conversion feedback for ad campaigns",
-          "paragraphs": [
-            "Marketing needed to feed conversions recorded in business systems back to the ad platforms that ran the campaigns. A successful export alone could not tell the team how many events each platform received.",
-            "The reverse ETL workflow sends conversion events to Google Ads and Microsoft Advertising. The two platforms report different statuses, so the results track Google confirmations and Microsoft acceptances separately."
-          ],
-          "outcome": "In September, Google confirmed 1,221 conversions and Microsoft accepted 436.",
-          "stack": [
-            "Google Ads",
-            "Microsoft Advertising",
             "Reverse ETL"
           ]
         }
@@ -136,18 +151,27 @@ const profile = {
       "summary": "I built and maintained ETL workflows in Python and SQL, using Airflow on AWS for orchestration. I modeled the PostgreSQL data warehouse and connected it to Power BI to deliver interactive dashboards and automated reports to customers.",
       "projects": [
         {
-          "id": "warehouse-bi",
-          "title": "Data warehouse and automated reporting",
+          "id": "covidometro-florianopolis",
+          "title": "Covidômetro de Florianópolis",
           "paragraphs": [
-            "I implemented ETL jobs in Python and SQL and orchestrated them using Airflow on AWS. I built the warehouse’s dimensional model in PostgreSQL.",
-            "I connected Power BI to the warehouse and created interactive dashboards and automated reports for customers."
+            "Built the ETL pipeline for Covidômetro, the public COVID-19 dashboard for Florianópolis, Brazil. The city’s health department supplied the data, which its epidemiological surveillance team verified.",
+            "Used Apache Airflow to schedule and run data loads. Modeled the data in a cloud-hosted PostgreSQL warehouse and connected it to Power BI so residents could track case trends over time and explore an interactive map by neighborhood."
           ],
+          "outcome": "Covidômetro served as an official source of COVID-19 data for Florianópolis. City health officials used its figures to brief the Municipal Health Council on the spread of the virus.",
           "stack": [
-            "AWS",
-            "Airflow",
-            "Python",
+            "Apache Airflow",
             "PostgreSQL",
             "Power BI"
+          ],
+          "links": [
+            {
+              "label": "LinkedIn post",
+              "url": "https://www.linkedin.com/posts/andrerugere_florian%C3%B3polis-agora-conta-com-um-dashboard-share-6670800030317740032-6vIn/"
+            },
+            {
+              "label": "Municipal Health Council",
+              "url": "https://cms.pmf.sc.gov.br/?p=covid"
+            }
           ]
         }
       ]
@@ -280,6 +304,7 @@ function asMarkdown(data) {
       lines.push('', '#### '+p.title, '', p.paragraphs.join('\n\n'), '');
       if(p.outcome)lines.push('**Outcome**', '', p.outcome, '');
       lines.push('Technologies: '+p.stack.join(', '));
+      if(p.links)lines.push('',...p.links.map(link=>'- ['+link.label+']('+link.url+')'));
     }
   }
   lines.push('', '## Technical skills', '');
@@ -293,29 +318,41 @@ const icon=name=>'<svg class="icon-'+name+'" aria-hidden="true"><use href="#'+na
 // The diagrams summarize the narrative. The same facts are readable in the text exports.
 const workflows = {
   'pipeline-reliability': [
-    ['alert', 'Monitoring alert'], ['bot', 'First Responder'], ['ticket', 'Incident ticket']
+    ['alert', 'Slack alert'], ['bot', 'Read-only investigation'],
+    ['ticket', 'Diagnosis and ticket'], ['approval', 'Human approval'], ['run-job', 'Execute approved plan']
   ],
-  infrastructure: [
-    ['archive', 'SVN history'], ['branch', 'Git in Bitbucket'], ['host', 'Production hosts']
+  'hubspot-reverse-etl': [
+    ['event', 'Sign-ups in BigQuery'], ['priority', 'Lead scoring'],
+    ['send', 'HubSpot sync'], ['ads', 'Daily reseller feed']
+  ],
+  'customer-value-prediction': [
+    ['pulse', 'Website and product activity'], ['host', 'Behavioral data in BigQuery'],
+    ['branch', 'Predicted spend', 'Upgrade likelihood']
+  ],
+  'covidometro-florianopolis': [
+    ['pulse', 'Verified health data'], ['branch', 'Scheduled ETL in Airflow'],
+    ['host', 'PostgreSQL data warehouse'], ['event', 'Public Power BI dashboard']
   ],
   'customer-health': [
     ['pulse', 'Account health'], ['priority', 'Churn risk priority'], ['bell', 'Salesforce alert']
-  ],
-  'conversion-feedback': [
-    ['event', 'Conversion events'], ['send', 'Reverse ETL'], ['ads', 'Google Ads', 'Microsoft Ads']
   ]
 };
 function diagram(id){
-  if(id==='data-platform'){
-    const times=[['Original',578,'9h 38m'],['Optimized',120,'≈ 2h']];
-    return `<figure class="runtime"><figcaption>Daily runtime</figcaption>
-      ${times.map(([label,minutes,value])=>`<div>${label}<b>${value}</b></div>
-        <span aria-hidden="true" style="width:${100*minutes/times[0][1]}%"></span>`).join('')}
+  if(id==='data-platform-modernization'){
+    const layers=[
+      ['branch', 'Orchestration', 'Apache Airflow'],
+      ['run-job', 'Ingestion', 'Go on Cloud Run'],
+      ['archive', 'Data warehouse', 'BigQuery'],
+      ['priority', 'Transformation', 'dbt'],
+      ['host', 'Infrastructure & delivery', 'Terraform · CI/CD']
+    ];
+    return `<figure class="architecture"><figcaption>Platform architecture</figcaption>
+      <dl class="layers">${layers.map(([symbol,label,tools])=>`<div><dt>${icon(symbol)}${html(label)}</dt><dd>${html(tools)}</dd></div>`).join('')}</dl>
     </figure>`;
   }
   const stages=workflows[id];
   if(!stages)return '';
-  return `<figure class="flow"><figcaption>${id==='infrastructure'?'Migration path':'Workflow'}</figcaption>
+  return `<figure class="flow"><figcaption>Workflow</figcaption>
     <ol role="list">${stages.map(([symbol,...labels])=>`<li>${icon(symbol)}
       ${labels.length===1?html(labels[0]):`<span class="destinations">${labels.map(label=>'<span>'+html(label)+'</span>').join('')}</span>`}
     </li>`).join('')}</ol>
@@ -354,7 +391,7 @@ function jobMarkup(job){
         </div>
         <div class="sheet">
           <div>${p.paragraphs.map(par=>'<p>'+html(par)+'</p>').join('')}
-            ${p.outcome?'<h5 class="outcome">Outcome</h5><p>'+html(p.outcome)+'</p>':''}</div>
+            ${p.outcome?'<h5 class="outcome">Outcome</h5><p>'+html(p.outcome)+'</p>':''}${p.links?'<div class="project-links">'+p.links.map(link=>'<a href="'+html(link.url)+'" target="_blank" rel="noopener noreferrer">'+html(link.label)+icon('out')+'</a>').join('')+'</div>':''}</div>
           <aside>${diagram(p.id)}<h5>Technologies</h5><p>${p.stack.map(escapeText).join(' · ')}</p>
           <button type="button" class="copy">${icon('chain')}<span aria-live="polite">Copy project link</span></button></aside>
         </div>

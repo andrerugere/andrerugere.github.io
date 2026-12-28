@@ -130,8 +130,17 @@ summary:hover .toggle span{text-decoration:underline;text-underline-offset:4px}
 .sheet{display:grid;grid-template-columns:2.3fr 1fr;gap:5%;padding-block:24px}
 .sheet p+p,.record p+p{margin-top:12px}
 .sheet .outcome{margin-top:19px}
+.project-links{display:flex;flex-wrap:wrap;column-gap:22px;margin-top:10px}
+.project-links a{min-height:44px;gap:6px;color:var(--accent);font-size:14px;font-weight:550}
+.project-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.project-links svg{width:16px}
 .sheet figure{margin:0 0 23px;color:var(--text);break-inside:avoid}
 .sheet figcaption{color:var(--ink);font-weight:700;margin-bottom:14px;font-size:15px}
+.architecture .layers>div{position:relative;padding-left:32px;line-height:1.5}
+.architecture .layers>div+div{margin-top:10px;border-top:1px solid var(--rule);padding-top:10px}
+.architecture .layers{display:block;margin:0}
+.architecture dt,.architecture dd{padding:0;border:0}
+.architecture svg{position:absolute;left:0;width:21px;height:21px;color:var(--accent)}
 .flow ol{list-style:none;margin:0;padding:0}
 .flow li{position:relative;display:flex;align-items:center;gap:12px;line-height:1.45}
 .flow svg{width:22px;height:22px;color:var(--accent);stroke-width:1.7}
@@ -141,10 +150,6 @@ summary:hover .toggle span{text-decoration:underline;text-underline-offset:4px}
 .destinations{display:grid;gap:7px;padding-left:14px;position:relative}
 .destinations:before{content:"";position:absolute;top:10px;bottom:10px;left:0;border-left:1px solid var(--accent)}
 .destinations span:before{content:"";position:absolute;left:0;margin-top:10px;width:9px;border-top:1px solid var(--accent)}
-.runtime div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.runtime b{color:var(--ink);font-weight:600}
-.runtime span{display:block;background:var(--accent);height:10px;margin-top:4px}
-.runtime span:first-of-type{background:var(--muted);margin-bottom:16px}
 .sheet aside{color:var(--muted);font-size:14px}
 #openvpn .sheet aside p,#openvpn .file span,#openvpn h4{text-wrap:balance}
 .copy{margin-top:12px}
