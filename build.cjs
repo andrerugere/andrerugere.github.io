@@ -58,7 +58,12 @@ const rendered=template
  .replace(/href="https:\/\/linkedin.com\/in\/[^"]*"/g,()=>'href="'+html(profile.contact.linkedin)+'"')
  .replace('André Rugere’s full profile',()=>html(profile.name)+'’s full profile');
 const index=rendered.replace('<!--metadata-->',()=>metadata(page));
-save('index.html',index);
+// Add analytics only to the public pages. The offline preview uses index directly.
+const analytics=`<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "39141d2037cf4b529a099fc94b3c67b9"}'></script>
+<!-- End Cloudflare Web Analytics -->`;
+const withAnalytics=page=>page.replace('</body>',analytics+'\n</body>');
+save('index.html',withAnalytics(index));
 for(const [extension,content] of Object.entries(files))save('profile.'+extension,content);
 save('.nojekyll','');
 
@@ -81,7 +86,7 @@ const agent=rendered
  .replace('<!--metadata-->',()=>metadata(agentPage))
  .replace('<div class="toolbar">','<noscript><p class="raw-links"><a href="../profile.md">Markdown</a><a href="../profile.json">JSON</a></p></noscript>\n    <div class="toolbar">')
  .replace('<code></code>',()=>'<code>'+html(files.md)+'</code>');
-save('agent/index.html',agent);
+save('agent/index.html',withAnalytics(agent));
 
 save('llms.txt',[
   '# '+name,'',
