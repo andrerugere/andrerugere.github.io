@@ -9,14 +9,16 @@ function showFile(panel,show,focus=false){
     view.hidden=!selected;
     button.setAttribute('aria-expanded',String(selected));
   }
-  if(focus){
-    const target=show?panel:trigger;
-    target.focus({preventScroll:true});
-    const top=document.querySelector('header').getBoundingClientRect().bottom+12;
-    const rect=target.getBoundingClientRect();
-    if(rect.top<top||rect.bottom>innerHeight-20){
-      target.scrollIntoView({block:show?'start':'center'});
-    }
+  if(!focus)return;
+  if(show){
+    panel.focus({preventScroll:true});
+    return;
+  }
+  trigger.focus({preventScroll:true});
+  const top=document.querySelector('header').getBoundingClientRect().bottom+12;
+  const rect=trigger.getBoundingClientRect();
+  if(rect.top<top||rect.bottom>innerHeight-20){
+    trigger.scrollIntoView({block:'center'});
   }
 }
 $('#jobs').addEventListener('keydown',event=>{

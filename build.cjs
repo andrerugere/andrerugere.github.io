@@ -47,9 +47,11 @@ const agentPage={
 };
 const metadata=object=>'<link rel="canonical" href="'+html(object.url)+'">\n  <script type="application/ld+json">'+
   JSON.stringify(object,null,2).replaceAll('<','\\u003c')+'</script>';
+const utc='UTC'+profile.utcOffset.replace(/:00$/, '').replace(/^([+-])0/, '$1').replace('-', '−');
 const rendered=template
+ .replace('<!--utc-->',()=>html(utc))
  .replace(/<!--jobs-->[\s\S]*?<!--\/jobs-->/,()=>'<!--jobs-->'+jobsHTML()+'<!--/jobs-->')
- .replace(/<dl>[\s\S]*?<\/dl>/,()=>'<dl>'+skillsHTML()+'</dl>')
+ .replace('<dl></dl>',()=>'<dl>'+skillsHTML()+'</dl>')
  .replace(/<title>.*?<\/title>/,()=>'<title>'+html(name)+'</title>')
  .replace(/<h1>[^<]*<\/h1>/,()=>'<h1>'+html(profile.name)+'</h1>')
  .replace(/<p class="bio">[^<]*<\/p>/,()=>'<p class="bio">'+html(profile.summary)+'</p>')

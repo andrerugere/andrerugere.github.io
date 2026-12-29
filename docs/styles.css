@@ -47,7 +47,10 @@ nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height
 #about{background:var(--cover);border-bottom:1px solid var(--rule)}
 .cover{display:grid;grid-template-columns:1.17fr 1fr;align-items:center;gap:4%;padding-block:clamp(36px,3.7vw,58px) clamp(44px,4.2vw,64px)}
 h1,h2{font:400 clamp(70px,7.6vw,96px)/.95 Jersey,monospace;color:var(--ink);letter-spacing:-.018em}
-.role{font-size:clamp(18px,1.7vw,23px);font-weight:550;color:var(--accent);margin-top:7px;line-height:1.5}
+.role-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin-top:7px;align-self:start}
+.role{font-size:clamp(18px,1.7vw,23px);font-weight:550;color:var(--accent);line-height:1.5}
+.timezone{font-size:14px;color:var(--muted);white-space:nowrap}
+.timezone:before{content:"";display:inline-block;height:.85em;border-left:1px solid currentColor;opacity:.55;margin-right:12px;vertical-align:-.04em}
 .bio{max-width:59ch;margin-top:22px;text-wrap:pretty}
 .links{gap:26px;flex-wrap:wrap;margin-top:26px;font-weight:600;color:var(--ink);font-size:14px}
 .links a{min-height:44px}
@@ -108,6 +111,7 @@ summary::-webkit-details-marker{display:none}
 summary:hover .toggle span{text-decoration:underline;text-underline-offset:4px}
 .description{padding:0 0 30px var(--indent)}
 .record{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;border-top:1px dashed var(--rule);padding-top:23px}
+.record>section:only-child{grid-column:1/-1;max-width:76ch}
 .record h3,.sheet h5{color:var(--ink);font-weight:700;font-size:15px;margin:0 0 9px;line-height:1.45}
 .record p,.sheet{font-size:15px;line-height:1.75;text-wrap:pretty}
 .directory ul{list-style:none;margin:0;padding:0}
@@ -118,7 +122,9 @@ summary:hover .toggle span{text-decoration:underline;text-underline-offset:4px}
 .file{font-size:14px;min-height:46px;line-height:1.55;width:100%;text-align:left;gap:10px;font-weight:520;color:var(--ink);padding:8px 8px}
 .file svg{color:var(--accent);width:18px}
 .file svg:not(:first-child){margin-left:auto;width:16px}
-.file:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.file-label{display:grid;gap:2px}
+.file-label small{font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;text-wrap:pretty}
+.file:hover .file-label>span{text-decoration:underline;text-underline-offset:4px}
 .file[aria-expanded=true],.file:focus-visible{color:var(--accent);background:var(--cover)}
 .file[aria-expanded=true]{font-weight:650;text-decoration:none}
 .project{margin-top:26px;border:1px solid var(--rule);scroll-margin-top:8px}
@@ -143,6 +149,7 @@ summary:hover .toggle span{text-decoration:underline;text-underline-offset:4px}
 .architecture svg{position:absolute;left:0;width:21px;height:21px;color:var(--accent)}
 .flow ol{list-style:none;margin:0;padding:0}
 .flow li{position:relative;display:flex;align-items:center;gap:12px;line-height:1.45}
+.flow small{display:block;font-size:12px;color:var(--muted)}
 .flow svg{width:22px;height:22px;color:var(--accent);stroke-width:1.7}
 .flow li+li{margin-top:25px}
 .flow li+li:before,.flow li+li:after{content:"";position:absolute;left:10px;bottom:calc(100% + 5px);height:15px;border-left:1px solid var(--accent)}
@@ -151,7 +158,7 @@ summary:hover .toggle span{text-decoration:underline;text-underline-offset:4px}
 .destinations:before{content:"";position:absolute;top:10px;bottom:10px;left:0;border-left:1px solid var(--accent)}
 .destinations span:before{content:"";position:absolute;left:0;margin-top:10px;width:9px;border-top:1px solid var(--accent)}
 .sheet aside{color:var(--muted);font-size:14px}
-#openvpn .sheet aside p,#openvpn .file span,#openvpn h4{text-wrap:balance}
+#openvpn .sheet aside p,#openvpn .file-label>span,#openvpn h4{text-wrap:balance}
 .copy{margin-top:12px}
 .copy svg{width:16px}
 .offline .copy{display:none}
@@ -189,7 +196,10 @@ summary:hover .toggle span{text-decoration:underline;text-underline-offset:4px}
  .intro{display:contents}
  .figure{width:clamp(145px,32vw,231px);grid-column:2;grid-row:1/3;margin-right:-3vw}
  h1{font-size:clamp(53px,10.3vw,70px);align-self:end}
- .role{font-size:clamp(15px,3.1vw,20px);align-self:start}
+ .role{font-size:clamp(15px,3.1vw,20px)}
+ .role-line{column-gap:9px}
+ .timezone{font-size:12px}
+ .timezone:before{margin-right:9px}
  .bio,.links{grid-column:1/-1}
  .bio{margin-top:18px;max-width:66ch}
  .links{margin-top:20px}

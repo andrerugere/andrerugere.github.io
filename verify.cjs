@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const {html} = require('./docs/projects.js');
 const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname,'docs',name),'utf8');
 const profile=JSON.parse(read('profile.json'));
@@ -30,19 +31,36 @@ const mirror=schema(agent,'agent/','WebPage');
 assert.deepEqual(mirror.about,personPage.mainEntity);
 assert.equal(mirror.about['@type'],'Person');
 assert.equal(mirror.about.name,profile.name);
+assert.equal(mirror.about.description,profile.summary);
+assert(site.includes('<p class="bio">'+html(profile.summary)+'</p>'));
+for (const [category, items] of Object.entries(profile.skills)) {
+  assert(site.includes('<dt>'+html(category)+'</dt><dd>'+html(items.join(', '))+'</dd>'));
+}
 assert.equal(mirror.about.jobTitle,profile.role);
 assert.deepEqual(mirror.about.worksFor.map(org=>org.name),profile.experience.filter(j=>j.end===null).map(j=>j.company));
 assert.equal(personPage.hasPart.length,profile.experience.flatMap(j=>j.projects).length);
 assert(agent.includes('<pre') && agent.includes('## Experience'));
 for(const job of profile.experience){
   assert(md.includes(job.summary));
+  const start=site.indexOf('<details class="job" id="'+job.id+'">');
+  assert(start>=0);
+  const entry=site.slice(start,site.indexOf('</details>',start));
+  assert.equal(entry.includes('class="directory"'),job.projects.length>0);
+  assert.equal((entry.match(/class="file"/g)||[]).length,job.projects.length);
+  for(const paragraph of job.summary.split('\n\n'))assert(entry.includes('<p>'+html(paragraph)+'</p>'));
   for(const project of job.projects){
     assert(md.includes(project.title));
+    assert(agent.includes(html(project.title)));
+    assert(project.subtitle && md.includes(project.subtitle));
+    assert(site.includes('<small>'+html(project.subtitle)+'</small>'));
     assert(site.includes('id="'+project.id+'"'));
     const article=personPage.hasPart.find(p=>p.url===base+'#'+project.id);
     assert.equal(article.headline,project.title);
     assert.equal(article.about.name,job.company);
     assert.deepEqual(article.keywords,project.stack);
+    for(const paragraph of project.paragraphs){
+      assert(entry.includes('<p>'+html(paragraph)+'</p>') && md.includes(paragraph) && agent.includes(html(paragraph)));
+    }
     if(project.links){
       assert.deepEqual(article.citation,project.links.map(link=>link.url));
       for(const {label,url} of project.links){

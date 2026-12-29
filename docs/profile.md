@@ -2,7 +2,7 @@
 
 Senior Data Engineer · São José, Santa Catarina, Brazil (UTC-03:00)
 
-8+ years of experience designing cloud data platforms and building data products. Strong background in cloud infrastructure, data modeling, workflow orchestration, data quality, and governance.
+8+ years of experience designing and operating cloud data platforms and production pipelines for analytics and machine learning. Strong background in distributed processing, data modeling and reliability.
 
 Email: andrerugere@gmail.com
 LinkedIn: https://linkedin.com/in/andrerugere
@@ -19,6 +19,8 @@ Designing and operating OpenVPN’s data platform, from ingestion to query tunin
 
 #### First Responder Agent
 
+AI Agent · Python · Google ADK
+
 Designed and built an AI on-call agent that investigates data pipeline failures as soon as an alert reaches Slack. With read-only access, First Responder checks the failed job’s state, reviews logs and source code, and compares the failure with past incidents.
 
 Within minutes, the on-call engineer gets a likely root cause and a recovery plan in the original Slack thread. The agent also opens a ticket to document the incident.
@@ -31,37 +33,27 @@ Substantially reduced both time to first response and time to resolution for dat
 
 Technologies: Python, Vertex AI, Google ADK, Firebase, Cloud Run
 
-#### HubSpot Reverse ETL
+#### ML Training Pipelines & Customer Value Prediction
 
-Built a reverse ETL pipeline to sync product sign-ups from BigQuery to HubSpot.
+Feature Engineering · Vertex AI · BigQuery ML
 
-Automated a daily feed of new sign-ups from India to a reseller in 2026. Built a lead scoring strategy to provide the partner with qualified leads. Business sign-ups accounted for 98% of the leads that became paying customers.
+Built training datasets for two models in collaboration with Google. The first predicted how much each website visitor would spend over the next year. The second estimated whether a free user would upgrade within 30 days.
 
-The pipeline contributed directly to OpenVPN’s recurring revenue by helping the reseller convert product sign-ups into paid subscriptions.
+Aggregated Google Analytics 4 events in BigQuery into one record per visitor. The first year of browsing, checkout and purchase history supplied the features for Vertex AI AutoML. Total spending in the second year served as the target. Evaluated the model by comparing its visitor rankings with actual purchases.
 
-**Outcome**
-
-83% of customers acquired through the partner feed were still paying at the end of the reporting period. Despite cancellations, monthly recurring revenue from this group grew 20% to about $4,700 ($56,600 annualized).
-
-Technologies: Go, Airflow, Cloud Run, BigQuery, HubSpot
-
-#### Customer Value Prediction
-
-Worked with Google to build machine learning models that estimate future customer spending and predict which free users are likely to upgrade to a paid plan.
-
-Combined browsing and purchase history from Google Analytics in BigQuery. Trained a model in Vertex AI to rank visitors by expected spend, then checked those rankings against actual purchases.
-
-Built a separate model in BigQuery ML to predict upgrades based on how often and how recently free users engaged with the product.
+For the upgrade model, built monthly snapshots in PostgreSQL capturing how recently and how often free users engaged with the product. Compared classifiers in BigQuery ML using time-based splits to limit data leakage and class weights to account for rare upgrades.
 
 **Outcome**
 
-Purchase data confirmed that the model identified high-value visitors. The predictions could help Sales prioritize prospects, Customer Success decide when to reach out to free users, and Finance forecast revenue from potential upgrades.
+A small group of top-ranked visitors accounted for most of the revenue observed in the evaluation period. The scores could help Sales prioritize prospects, Customer Success decide when to contact free users and Finance forecast revenue from upgrades.
 
-Technologies: Python, Machine Learning, BigQuery, Vertex AI, Google Analytics
+Technologies: Python, Machine Learning, BigQuery, BigQuery ML, Vertex AI, Google Analytics
 
 #### Data Platform Modernization
 
-Designed and built a serverless data platform on Google Cloud, migrating all legacy Perl pipelines from always-on VMs to ephemeral, containerized Go jobs on Cloud Run.
+Serverless ELT · Go · Cloud Run · dbt
+
+Designed and built a serverless data platform on Google Cloud, migrating legacy Perl pipelines from always-on VMs to ephemeral, containerized Go jobs on Cloud Run.
 
 The architecture separates data ingestion and transformation into independent layers orchestrated by Apache Airflow. Go pipelines ingest data from multiple sources into BigQuery, preserving the original data structure. dbt handles data cleansing, deduplication and business logic, transforming raw data into analytics-ready datasets.
 
@@ -75,62 +67,93 @@ The migration is projected to reduce the number of production servers by about 6
 
 Technologies: Go, Cloud Run, Apache Airflow, BigQuery, dbt, Terraform, CI/CD
 
-#### Customer health and churn in Salesforce
+#### Scaling Airflow & dbt Workflows
 
-Customer Success needed a way to decide which accounts to review first. Health and churn signals were most useful alongside the account records the team already used in Salesforce.
+Cloud Composer · Astronomer Cosmos · CI/CD
 
-A reverse ETL workflow sends the results of the analysis back to Salesforce. Each account gets a priority for follow-up and an alert, so the team can move from a churn signal to the relevant customer record in the same tool.
+Designed and maintained the orchestration and transformation layers of OpenVPN’s data warehouse, managing over 500 dbt models across BigQuery and PostgreSQL.
+
+The daily transformation workflow took nearly 10 hours to complete, delaying the availability of data for reporting and analytics. A significant part of the overhead came from how dbt models were executed in Airflow. Each task started a separate dbt process and loaded the entire project, consuming additional memory and compute resources.
+
+Improved execution efficiency through parallel processing, dependency management and worker configuration. Implemented Watcher Mode in Astronomer Cosmos so a single dbt process runs the entire build while Airflow tracks each model individually.
 
 **Outcome**
 
-The first load assigned a priority and an alert to 3,407 accounts in Salesforce.
+Reduced daily processing time by 79% through workflow optimizations. In benchmarks, the full workflow ran in under an hour with Watcher Mode. Validated the results against production data and tested recovery from failures.
 
-Technologies: Salesforce, Reverse ETL
+Technologies: Apache Airflow, dbt, Astronomer Cosmos, Cloud Composer, BigQuery, PostgreSQL, Bitbucket Pipelines
+
+#### HubSpot Reverse ETL
+
+Lead Scoring · BigQuery · Go
+
+Built a reverse ETL pipeline to sync product sign-ups from BigQuery to HubSpot.
+
+Automated a daily feed of new sign-ups from India to a reseller in 2026. Built a lead scoring strategy to provide the partner with qualified leads. Business sign-ups accounted for 98% of the leads that became paying customers.
+
+The pipeline contributed directly to OpenVPN’s recurring revenue by helping the reseller convert product sign-ups into paid subscriptions.
+
+**Outcome**
+
+83% of customers acquired through the partner feed were still paying at the end of the reporting period. Despite cancellations, monthly recurring revenue from this group grew 20% to about $4,700 ($56,600 annualized).
+
+Technologies: Go, Airflow, Cloud Run, BigQuery, HubSpot
 
 ### QuintoAndar — Data Engineer
 
 Jun 2021 — Sep 2022
 
-I built data pipelines and models for analytics.
+Built distributed pipelines and data models for Finance and Fraud Prevention.
 
-I worked with product, engineering and analytics teams to define their data needs. I built production pipelines in Databricks and modeled datasets for reporting, business analytics and data science.
+As part of Analytics Engineering, worked with product teams, engineers and analysts to define reporting requirements. Built production pipelines for QuintoAndar’s lakehouse and delivered data products for analysts and data scientists.
 
-#### Distributed processing in Databricks
+The platform stored data in Amazon S3 and exposed it through Trino. Apache Atlas tracked metadata and lineage across datasets.
 
-I built production pipelines for large datasets on QuintoAndar’s data platform. I used Airflow to orchestrate tasks and PySpark and Spark SQL to transform data in Databricks.
+#### Distributed Data Processing in Databricks
 
-The processed datasets fed business reports and analytics.
+PySpark · Airflow · SAP · Reverse ETL
 
-Technologies: Airflow, PySpark, Spark SQL, Databricks
+Built integrations with databases, SAP and APIs to bring operational data into QuintoAndar’s lakehouse. Apache Airflow scheduled the pipelines and coordinated dependencies between ingestion and transformation jobs.
 
-#### Dimensional models for analytics and data science
+Used PySpark and Spark SQL on Databricks to process large datasets across Spark clusters. The resulting tables supported reporting and analysis through Trino.
 
-I used the teams’ requirements to design fact and dimension tables in star schemas. I curated the resulting data products for analysts and data scientists.
+Built reverse ETL pipelines to send curated data back to operational systems, making the same information available in the tools business teams used in their daily work.
 
-Technologies: Spark SQL, Databricks
+Technologies: Apache Airflow, PySpark, Spark SQL, Databricks, Amazon S3, Trino, SAP
+
+#### Data Models for Finance & Fraud Prevention
+
+Star Schemas · Spark SQL · Databricks
+
+Translated reporting requirements for Finance and Fraud Prevention into dimensional models. Designed star schemas for each domain, defining the grain of each fact table and the dimensions needed to explore it.
+
+Implemented the models in Spark SQL on Databricks. Analysts could query the curated tables directly for reporting, and data scientists could reuse the same business definitions in their analyses.
+
+Technologies: Spark SQL, Databricks, Dimensional Modeling, Star Schemas
 
 ### CELK Sistemas — Data Engineer
 
 Jul 2020 — Jun 2021
 
-I built BI products from data ingestion to dashboards.
+Built BI products from data ingestion to Power BI dashboards.
 
-I built and maintained ETL workflows in Python and SQL, using Airflow on AWS for orchestration. I modeled the PostgreSQL data warehouse and connected it to Power BI to deliver interactive dashboards and automated reports to customers.
+Developed and maintained ETL pipelines in Python and SQL, using Apache Airflow on AWS for orchestration. Designed dimensional models in PostgreSQL and built interactive dashboards and automated reports in Power BI for customers.
 
-#### Covidômetro de Florianópolis
+#### Florianópolis COVID-19 Dashboard
 
-Built the ETL pipeline for Covidômetro, the public COVID-19 dashboard for Florianópolis, Brazil. The city’s health department supplied the data, which its epidemiological surveillance team verified.
+Public Health · Airflow · Power BI
 
-Used Apache Airflow to schedule and run data loads. Modeled the data in a cloud-hosted PostgreSQL warehouse and connected it to Power BI so residents could track case trends over time and explore an interactive map by neighborhood.
+Designed and built the public COVID-19 dashboard for Florianópolis, Brazil, in Power BI. Residents could track case trends over time and explore an interactive map of cases by neighborhood.
+
+Built the ETL pipeline in Apache Airflow and modeled the data in a cloud-hosted PostgreSQL warehouse. The city’s health department supplied the data, which its epidemiological surveillance team verified.
 
 **Outcome**
 
-Covidômetro served as an official source of COVID-19 data for Florianópolis. City health officials used its figures to brief the Municipal Health Council on the spread of the virus.
+The dashboard served as an official source of COVID-19 data for Florianópolis.
 
 Technologies: Apache Airflow, PostgreSQL, Power BI
 
 - [LinkedIn post](https://www.linkedin.com/posts/andrerugere_florian%C3%B3polis-agora-conta-com-um-dashboard-share-6670800030317740032-6vIn/)
-- [Municipal Health Council](https://cms.pmf.sc.gov.br/?p=covid)
 
 ### Universidad de Deusto — Research Intern
 
@@ -140,48 +163,36 @@ I modeled demand for electric vehicle charging.
 
 In Spain, I researched the use of charging stations in Biscay. I analyzed usage patterns and built Python models for a platform that supported infrastructure planning and resource allocation.
 
-#### Forecasting demand for charging stations
-
-I analyzed charger usage patterns and built predictive models in Python. The forecasts were part of a platform for planning charging infrastructure and allocating resources.
-
-Technologies: Python, Machine learning
-
 ### Neoway Business Solutions — Business Intelligence Analyst
 
 Aug 2019 — Mar 2020
 
-I built BI tools for businesses and public agencies.
+Built QlikView applications for firms and public agencies.
 
-I worked with clients including Raízen, Petrobras, PGE-SP and PagSeguro. I integrated databases, APIs and spreadsheets in QlikView, built dimensional models and optimized queries on large datasets.
+Developed business intelligence applications for Raízen, Petrobras, PGE-SP and PagSeguro. Built ETL pipelines in QlikView to combine data from databases, APIs and spreadsheets.
 
-#### Source integration and modeling in QlikView
-
-The source data came from databases, APIs and spreadsheets. I built ETL pipelines in QlikView to integrate them.
-
-I designed multidimensional star schemas and tuned queries across large analytical datasets.
-
-Technologies: QlikView, ETL
+Designed star schemas around each client’s reporting needs, defining the measures and dimensions used in their analyses. Optimized queries to reduce response times on large datasets.
 
 ### Softplan Planejamento e Sistemas — Business Intelligence Analyst · Project Assistant
 
 Sep 2017 — Aug 2019
 
-I moved from project support to leading BI projects.
+Progressed from project coordination to leading BI projects.
 
-I started as a project assistant, tracking team metrics and planning sprints. In September 2018, I became a BI analyst. I led the development of data marts and executive dashboards and trained business teams to run their own analyses.
+Joined Softplan as a Project Assistant, coordinating delivery, tracking team metrics and planning sprints. Moved into a Business Intelligence Analyst role in September 2018.
 
-#### Data marts and executive dashboards
+Led BI projects from data mart design to executive reporting. Built ETL pipelines with Pentaho Data Integration (Kettle) and SQL Server to integrate multiple data sources, then modeled the data using star schemas.
 
-I led BI projects from designing star-schema data marts to building executive dashboards. I used Pentaho Data Integration and SQL Server to integrate the source systems.
+Designed executive dashboards and trained business teams to use BI tools to explore data and run their own analyses.
 
-I trained business teams to use the BI tools and run their own analyses.
-
-Technologies: Pentaho Data Integration, SQL Server
-
-## Technical skills
+## Technical Skills
 
 - Languages: Python, SQL, Go, JavaScript, Node.js, Perl, PHP
-- Data engineering: Apache Airflow, Spark, dbt, Databricks, Kafka, Trino, OpenMetadata
-- Storage: BigQuery, PostgreSQL, MongoDB, Amazon S3, Google Cloud Storage
-- Cloud & DevOps: GCP, AWS, Terraform, Ansible, Git, CI/CD
-- BI & visualization: Power BI, Looker, Tableau, Data Studio, QlikView
+- Distributed Processing: Apache Spark, PySpark, Spark SQL, Databricks, Kafka, Trino
+- Orchestration & Modeling: Apache Airflow, Cloud Composer, dbt, Dimensional Modeling, Reverse ETL
+- Storage & Warehousing: BigQuery, PostgreSQL, Amazon S3, Google Cloud Storage, MongoDB
+- Machine Learning & AI: Vertex AI, BigQuery ML, Google ADK, Feature Engineering
+- Data Reliability: Row Count Reconciliation, Idempotent Loads, Automated Alerts, Incident Triage
+- Data Governance: OpenMetadata, Apache Atlas, Data Cataloging, Data Lineage
+- Cloud & DevOps: Google Cloud, AWS, Cloud Run, Terraform, Ansible, Git, CI/CD
+- BI & Visualization: Power BI, Looker, Tableau, Data Studio, QlikView
